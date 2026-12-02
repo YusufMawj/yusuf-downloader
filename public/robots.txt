@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yusuf-downloader.example.com/sitemap.xml

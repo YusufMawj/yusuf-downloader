@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Yusuf Downloader — محمّل الفيديو ومحوّل MP3</title>
+<meta name="description" content="Yusuf Downloader is a modern media utility for downloading supported video and audio files and converting videos to MP3.">
+<link rel="canonical" href="https://yusuf-downloader.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yusuf Downloader">
+<meta property="og:title" content="Yusuf Downloader — Video Downloader & MP3 Converter">
+<meta property="og:description" content="Yusuf Downloader is a modern media utility for downloading supported video and audio files and converting videos to MP3.">
+<meta property="og:image" content="/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Yusuf Downloader — Video Downloader & MP3 Converter">
+<meta name="twitter:description" content="Yusuf Downloader is a modern media utility for downloading supported video and audio files and converting videos to MP3.">
+<meta name="theme-color" content="#0ea5e9">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Yusuf Downloader","alternateName":"YusufDL","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Yusuf Downloader is a modern media utility for downloading supported video and audio files and converting videos to MP3.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <img src="/logo.svg" alt="Yusuf Downloader" class="brand-logo">
+    <span class="brand-name">Yusuf <b>Downloader</b></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#downloader" data-ar="تحميل" data-en="Download">تحميل</a>
+    <a href="#converter" data-ar="تحويل MP3" data-en="MP3 Converter">تحويل MP3</a>
+    <a href="#how" data-ar="كيف يعمل" data-en="How it works">كيف يعمل</a>
+    <a href="#faq" data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="langToggle" class="chip" type="button" aria-label="Language">EN</button>
+    <button id="themeToggle" class="chip" type="button" aria-label="Theme">☾</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img src="/logo.svg" alt="" class="hero-logo">
+    <h1 data-ar="حمّل الوسائط وحوّلها إلى MP3" data-en="Download media and convert it to MP3">حمّل الوسائط وحوّلها إلى MP3</h1>
+    <p class="hero-sub" data-ar="أداة حديثة لتحميل ملفات الفيديو والصوت المدعومة وتحويلها إلى MP3 — بشفافية كاملة عن المصادر المدعومة." data-en="A modern utility for downloading supported video and audio files and converting them to MP3 — with full honesty about what each source allows.">أداة حديثة لتحميل ملفات الفيديو والصوت المدعومة وتحويلها إلى MP3 — بشفافية كاملة عن المصادر المدعومة.</p>
+  </section>
+
+  <section id="downloader" class="card">
+    <h2 data-ar="تحميل من رابط" data-en="Download from a link">تحميل من رابط</h2>
+    <div class="url-row">
+      <input id="urlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+        data-ar-ph="الصق رابط فيديو أو صوت هنا" data-en-ph="Paste a video or audio link here"
+        placeholder="الصق رابط فيديو أو صوت هنا">
+      <button id="pasteBtn" class="btn ghost" type="button" data-ar="لصق" data-en="Paste Link">لصق</button>
+      <button id="analyzeBtn" class="btn primary" type="button" data-ar="تحليل" data-en="Analyze">تحليل</button>
+    </div>
+    <p id="analyzeStatus" class="status" role="status"></p>
+
+    <div id="preview" class="preview hidden">
+      <div class="preview-media">
+        <img id="pvThumb" alt="" class="hidden">
+        <iframe id="pvEmbed" class="hidden" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="preview-info">
+        <h3 id="pvTitle"></h3>
+        <dl>
+          <div><dt data-ar="المصدر" data-en="Source">المصدر</dt><dd id="pvSource"></dd></div>
+          <div id="pvAuthorRow" class="hidden"><dt data-ar="القناة / الحساب" data-en="Channel / Account">القناة / الحساب</dt><dd id="pvAuthor"></dd></div>
+          <div id="pvSizeRow" class="hidden"><dt data-ar="الحجم التقديري" data-en="Estimated size">الحجم التقديري</dt><dd id="pvSize"></dd></div>
+          <div id="pvTypeRow" class="hidden"><dt data-ar="النوع" data-en="Type">النوع</dt><dd id="pvType"></dd></div>
+        </dl>
+        <p id="pvNote" class="note"></p>
+        <div id="pvActions" class="actions">
+          <button id="dlVideoBtn" class="btn primary hidden" type="button" data-ar="تحميل الملف" data-en="Download Video">تحميل الملف</button>
+          <a id="ytStudioLink" class="btn ghost hidden" href="https://studio.youtube.com" target="_blank" rel="noopener" data-ar="فيديوهاتك على YouTube (التنزيل الرسمي)" data-en="Your videos on YouTube (official download)">فيديوهاتك على YouTube (التنزيل الرسمي)</a>
+        </div>
+        <div id="dlProgress" class="progress hidden"><div class="bar"></div><span class="pct"></span></div>
+        <p id="dlStatus" class="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="converter" class="card">
+    <h2 data-ar="محوّل الفيديو إلى MP3" data-en="Video to MP3 Converter">محوّل الفيديو إلى MP3</h2>
+    <p class="muted" data-ar="ارفع ملفًا تملكه أو مصرّح لك بتحويله. الصيغ المدعومة: MP4, WebM, MOV, MKV, WAV, M4A, AAC, OGG, FLAC. الحد الأقصى: 300 م.ب. لا يُرفع الملف إلى أي خدمة خارجية — المعالجة تتم على خادم Yusuf Downloader فقط ويُحذف الملف بعد التحويل." data-en="Upload a file you own or are allowed to convert. Supported: MP4, WebM, MOV, MKV, WAV, M4A, AAC, OGG, FLAC. Max 300 MB. Files are not sent to any external service — processing happens only on the Yusuf Downloader server and your upload is deleted after conversion.">ارفع ملفًا تملكه أو مصرّح لك بتحويله. الصيغ المدعومة: MP4, WebM, MOV, MKV, WAV, M4A, AAC, OGG, FLAC. الحد الأقصى: 300 م.ب. لا يُرفع الملف إلى أي خدمة خارجية — المعالجة تتم على خادم Yusuf Downloader فقط ويُحذف الملف بعد التحويل.</p>
+    <div id="dropzone" class="dropzone" tabindex="0" role="button">
+      <p data-ar="اسحب الملف هنا أو" data-en="Drag a file here or">اسحب الملف هنا أو</p>
+      <button id="browseBtn" class="btn ghost" type="button" data-ar="اختيار ملف" data-en="Browse files">اختيار ملف</button>
+      <input id="fileInput" type="file" accept=".mp4,.webm,.mov,.mkv,.m4v,.mp3,.wav,.m4a,.aac,.ogg,.oga,.flac" class="hidden">
+    </div>
+    <p id="fileName" class="status"></p>
+    <div class="bitrate-row">
+      <span data-ar="جودة الصوت:" data-en="Audio quality:">جودة الصوت:</span>
+      <label><input type="radio" name="br" value="128"> 128k</label>
+      <label><input type="radio" name="br" value="192" checked> 192k</label>
+      <label><input type="radio" name="br" value="256"> 256k</label>
+      <label><input type="radio" name="br" value="320"> 320k</label>
+    </div>
+    <div class="actions">
+      <button id="convertBtn" class="btn primary" type="button" disabled data-ar="تحويل إلى MP3" data-en="Convert to MP3">تحويل إلى MP3</button>
+      <button id="resetBtn" class="btn ghost hidden" type="button" data-ar="تحويل ملف آخر" data-en="Convert another file">تحويل ملف آخر</button>
+    </div>
+    <div id="cvProgress" class="progress hidden"><div class="bar"></div><span class="pct"></span></div>
+    <p id="cvStatus" class="status" role="status"></p>
+    <a id="cvResult" class="btn success hidden" download data-ar="⬇ تنزيل ملف MP3" data-en="⬇ Download MP3">⬇ تنزيل ملف MP3</a>
+  </section>
+
+  <section id="formats" class="card">
+    <h2 data-ar="المصادر المدعومة" data-en="Supported sources">المصادر المدعومة</h2>
+    <table class="tbl">
+      <thead><tr><th data-ar="المصدر" data-en="Source">المصدر</th><th data-ar="المعاينة والبيانات" data-en="Preview & metadata">المعاينة والبيانات</th><th data-ar="التحميل المباشر" data-en="Direct download">التحميل المباشر</th></tr></thead>
+      <tbody>
+        <tr><td data-ar="روابط ملفات مباشرة (MP4, MP3, …)" data-en="Direct file URLs (MP4, MP3, …)">روابط ملفات مباشرة</td><td>✅</td><td>✅</td></tr>
+        <tr><td>YouTube</td><td data-ar="✅ معاينة رسمية" data-en="✅ official embed">✅</td><td data-ar="❌ غير متاح — التنزيل الرسمي فقط" data-en="❌ not available — official options only">❌</td></tr>
+        <tr><td>TikTok</td><td data-ar="✅ بيانات أساسية" data-en="✅ basic metadata">✅</td><td data-ar="❌ يتطلب إذن صاحب المحتوى" data-en="❌ requires creator permission">❌</td></tr>
+        <tr><td data-ar="منصات أخرى (Instagram, Facebook, X, Vimeo, SoundCloud, Dailymotion)" data-en="Other platforms (Instagram, Facebook, X, Vimeo, SoundCloud, Dailymotion)">منصات أخرى</td><td data-ar="قريبًا" data-en="planned">قريبًا</td><td>❌</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="how" class="card">
+    <h2 data-ar="كيف يعمل" data-en="How it works">كيف يعمل</h2>
+    <ol class="steps">
+      <li data-ar="الصق رابطًا أو ارفع ملفًا." data-en="Paste a link or upload a file.">الصق رابطًا أو ارفع ملفًا.</li>
+      <li data-ar="يتعرف التطبيق على المصدر ويفحص ما يسمح به." data-en="The app detects the source and checks what it permits.">يتعرف التطبيق على المصدر ويفحص ما يسمح به.</li>
+      <li data-ar="تظهر المعاينة والخيارات المتاحة فعلًا — لا أزرار وهمية." data-en="You see the preview and only the options that actually work — no fake buttons.">تظهر المعاينة والخيارات المتاحة فعلًا — لا أزرار وهمية.</li>
+      <li data-ar="ابدأ التحميل أو التحويل وتابع التقدم ثم نزّل الناتج." data-en="Start the download or conversion, watch progress, and get your file.">ابدأ التحميل أو التحويل وتابع التقدم ثم نزّل الناتج.</li>
+    </ol>
+  </section>
+
+  <section id="faq" class="card">
+    <h2 data-ar="أسئلة شائعة" data-en="Frequently asked questions">أسئلة شائعة</h2>
+    <details><summary data-ar="لماذا لا يمكن تحميل فيديو YouTube مباشرة؟" data-en="Why can't I download a YouTube video directly?">لماذا لا يمكن تحميل فيديو YouTube مباشرة؟</summary><p data-ar="يحظر YouTube التنزيل المباشر خارج خياراته الرسمية (YouTube Premium أو تنزيل فيديوهاتك أنت من YouTube Studio). لا يتجاوز Yusuf Downloader هذه القيود ولا أي حماية DRM." data-en="YouTube does not allow direct downloading outside its official options (YouTube Premium, or your own videos via YouTube Studio). Yusuf Downloader does not bypass these restrictions or any DRM.">يحظر YouTube التنزيل المباشر خارج خياراته الرسمية.</p></details>
+    <details><summary data-ar="هل تُحفظ ملفاتي على الخادم؟" data-en="Are my files kept on the server?">هل تُحفظ ملفاتي على الخادم؟</summary><p data-ar="الملفات المرفوعة تُحذف فور انتهاء التحويل، والملفات الناتجة تُحذف تلقائيًا بعد 30 دقيقة. لا نجمع بيانات شخصية غير ضرورية." data-en="Uploads are deleted as soon as conversion finishes, and result files are auto-deleted after 30 minutes. We collect no unnecessary personal data.">الملفات المرفوعة تُحذف فور انتهاء التحويل.</p></details>
+    <details><summary data-ar="ما الصيغ المدعومة للتحويل إلى MP3؟" data-en="Which formats can I convert to MP3?">ما الصيغ المدعومة للتحويل إلى MP3؟</summary><p data-ar="MP4, WebM, MOV, MKV, WAV, M4A, AAC, OGG, FLAC — بجودة 128 أو 192 أو 256 أو 320 ك.ب/ث." data-en="MP4, WebM, MOV, MKV, WAV, M4A, AAC, OGG, FLAC — at 128, 192, 256 or 320 kbps.">MP4, WebM, MOV, MKV, WAV, M4A, AAC, OGG, FLAC.</p></details>
+    <details><summary data-ar="هل التطبيق مجاني؟" data-en="Is it free?">هل التطبيق مجاني؟</summary><p data-ar="نعم، مجاني بالكامل." data-en="Yes, completely free.">نعم، مجاني بالكامل.</p></details>
+  </section>
+
+  <section id="legal" class="card">
+    <h2 data-ar="الخصوصية وشروط الاستخدام" data-en="Privacy & Terms">الخصوصية وشروط الاستخدام</h2>
+    <p data-ar="باستخدامك Yusuf Downloader فأنت توافق على أنك تملك المحتوى الذي تحمّله أو تحوّله أو مصرّح لك بذلك، وأنك مسؤول عن احترام حقوق النشر. التطبيق لا يتجاوز إدارة الحقوق الرقمية (DRM) ولا ضوابط الوصول ولا قيود التنزيل التي تفرضها المنصات. توافر التنزيل يعتمد على المصدر وعلى أذونات صاحب المحتوى. تُعالج الملفات مؤقتًا ثم تُحذف تلقائيًا، ولا تُجمع بيانات شخصية غير ضرورية." data-en="By using Yusuf Downloader you agree that you own, or have permission to download or convert, the media you process, and that you are responsible for respecting copyright. The app does not bypass DRM, access controls, or platform download restrictions. Download availability depends on the source and the creator's permissions. Files are processed temporarily and deleted automatically; no unnecessary personal data is collected.">باستخدامك Yusuf Downloader فأنت توافق على أنك تملك المحتوى أو مصرّح لك بمعالجته.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <img src="/logo.svg" alt="" class="brand-logo">
+  <p>Yusuf Downloader — <span data-ar="أداة وسائط حديثة ومجانية." data-en="a modern, free media utility.">أداة وسائط حديثة ومجانية.</span></p>
+  <p class="muted">YusufDL · <a href="#legal" data-ar="الخصوصية والشروط" data-en="Privacy & Terms">الخصوصية والشروط</a></p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
